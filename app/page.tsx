@@ -42,6 +42,8 @@ import HeroScroll from "./hero-scroll";
 import RouteScroll from "./route-scroll";
 import LogFocus from "./log-focus";
 import StickyCta from "./sticky-cta";
+import { GithubContributions } from "../components/GithubContributions";
+import { PixelPhoneMockup } from "../components/PixelPhoneMockup";
 
 type ProjectStatus = "SHIPPED" | "PROTOTYPE" | "IN PROGRESS" | "COLLABORATION";
 type ProjectCategory = "MOBILE" | "FRONTEND" | "BACKEND" | "DATA / AI" | "DESIGN" | "UI/UX";
@@ -64,9 +66,10 @@ type Project = {
   demoUrl?: string;
   repoUrl?: string;
   image?: string;
+  deviceFrame?: "mobile";
 };
 
-// Featured signals — synced to the final CV (Nov 2026), order fixed by plan.
+// Featured signals synced to the final CV (Nov 2026), order fixed by plan.
 const projects: Project[] = [
   {
     id: "worthbang-android",
@@ -76,15 +79,16 @@ const projects: Project[] = [
     status: "SHIPPED",
     year: "2026",
     role: "MOBILE DEVELOPER",
-    summary: "Android app that judges whether a PC component is worth buying — Flutter & Dart client, FastAPI + Supabase backend, and a catalogue of 4,500+ components.",
+    summary: "Android app that judges whether a PC component is worth buying with a Flutter & Dart client, FastAPI + Supabase backend, and a catalogue of 4,500+ components.",
     problem: "PC builders in Indonesia struggle to judge fair component prices against fragmented marketplace listings, risking overpaying for underpowered hardware.",
     solution: "Built a Flutter & Dart Android app backed by FastAPI and Supabase: catalogue of 4,500+ components, worth-it evaluation flow, and AI-assisted guidance scoped to build decisions.",
-    result: "Shipped as a complete Android product — catalogue, evaluation, and assistant in one app — serving as the primary featured build of this portfolio.",
+    result: "Shipped as a complete Android product combining catalogue, evaluation, and assistant in one app, serving as the primary featured build of this portfolio.",
     stack: ["FLUTTER", "DART", "FASTAPI", "SUPABASE"],
     position: { left: "32%", top: "42%" },
     featured: true,
-    repoUrl: "https://github.com/WildaGhoniyuJiddan/WorthGaBang-AndroidVer",
-    image: "/sites/worthbang-repo.png",
+    repoUrl: "https://github.com/WildaGhoniyuJiddan/projekakhirmobile",
+    image: "/worl-mobile-preview.jpg",
+    deviceFrame: "mobile",
   },
   {
     id: "tembusin-landing",
@@ -94,7 +98,7 @@ const projects: Project[] = [
     status: "SHIPPED",
     year: "2026",
     role: "SOFTWARE ENGINEER (MAGANG)",
-    summary: "Competition landing page for TEMBUSIN (CV Prestasi Anak Bangsa) — PageSpeed 95+ and 1,000+ prospective participants reached.",
+    summary: "Competition landing page for TEMBUSIN (CV Prestasi Anak Bangsa) achieving PageSpeed 95+ and reaching 1,000+ prospective participants.",
     problem: "TEMBUSIN needed a competition landing page that loads instantly for campaign traffic while staying easy for non-technical staff to update.",
     solution: "Built the page with PHP, JavaScript, HTML5, and CSS3, tuned assets and rendering until it passed PageSpeed 95+, and shipped it inside the business-unit CMS workflow.",
     result: "PageSpeed 95+ in production, 1,000+ prospective participants reached, and publication time cut significantly for the campaign team.",
@@ -110,7 +114,7 @@ const projects: Project[] = [
     status: "SHIPPED",
     year: "2026",
     role: "SOFTWARE ENGINEER (MAGANG)",
-    summary: "Analytics dashboard with UTM tracking for TEMBUSIN — campaign traffic and participant sources in one operational view.",
+    summary: "Analytics dashboard with UTM tracking for TEMBUSIN, consolidating campaign traffic and participant sources in one operational view.",
     problem: "Campaign results were scattered across links and platforms, so the team could not tell which channels actually delivered participants.",
     solution: "Built an analytics dashboard fed by UTM-tagged links: traffic sources, campaign performance, and participant flow consolidated into a single view for the team.",
     result: "Channel performance became visible at a glance, letting the team shift effort to the sources that actually convert.",
@@ -126,19 +130,38 @@ const projects: Project[] = [
     status: "SHIPPED",
     year: "2026",
     role: "SOFTWARE ENGINEER (MAGANG)",
-    summary: "Official company websites for TEMBUSIN business units — yapresindo.com and braindicator.com, both live in production.",
+    summary: "Official company websites for TEMBUSIN business units: yapresindo.com and braindicator.com, both live in production.",
     problem: "Business units under CV Prestasi Anak Bangsa needed official, trustworthy web presences instead of scattered social profiles.",
-    solution: "Designed and shipped the official websites for the units — yapresindo.com and braindicator.com — as production sites maintained through the shared CMS covering 4 business units.",
+    solution: "Designed and shipped the official websites for yapresindo.com and braindicator.com as production sites maintained through the shared CMS covering 4 business units.",
     result: "Two official websites live in production (yapresindo.com, braindicator.com), giving each business unit a credible public home.",
     stack: ["PHP", "JAVASCRIPT", "HTML5", "CSS3"],
     position: { left: "18%", top: "66%" },
     featured: true,
-    demoUrl: "https://braindicator.com",
-    image: "/sites/yapresindo.jpg",
+    demoUrl: "https://yapresindo.com",
+    image: "/yapresindo-preview.jpg",
+  },
+  {
+    id: "worl-web",
+    signal: "SIG.005",
+    title: "WORL: AI WORTH-IT CHECKER",
+    category: "DATA / AI",
+    status: "SHIPPED",
+    year: "2026",
+    role: "FULL-STACK DEVELOPER / AI ENGINEER",
+    summary: "Web price intelligence platform evaluating PC components, laptops, and bundle deals against real marketplace pricing and retail catalogues.",
+    problem: "Consumers struggle to evaluate fair market value across fragmented marketplaces, risking overpaying or purchasing underpowered hardware with deceptive pricing.",
+    solution: "Developed a multi-platform price intelligence workflow paired with a hardware evaluation engine, serving instant value scores and buy/skip verdicts via Next.js and Supabase.",
+    result: "Delivers data-driven purchase recommendations in seconds and cuts pre-purchase research time dramatically.",
+    stack: ["NEXT.JS", "TYPESCRIPT", "PYTHON", "SUPABASE"],
+    position: { left: "78%", top: "62%" },
+    featured: true,
+    demoUrl: "https://worthgabang-hv6x0qn8n-mooix.vercel.app",
+    repoUrl: "https://github.com/WildaGhoniyuJiddan/WorthGaBang",
+    image: "/worthgabang-preview.png",
   },
 ];
 
-// Campus work — deliberately kept apart from the featured/professional signals.
+// Campus work kept apart from featured professional signals.
 const campusProjects: Project[] = [
   {
     id: "pramana",
@@ -148,10 +171,10 @@ const campusProjects: Project[] = [
     status: "COLLABORATION",
     year: "2026",
     role: "FULL-STACK & AI ARCHITECTURE",
-    summary: "AI platform for Bali tourism legal-compliance guidance — a strict grounded-RAG system over verified Balinese regulations, built for Bali DigiFest 2026.",
+    summary: "AI platform for Bali tourism legal-compliance guidance using a strict grounded-RAG system over verified Balinese regulations, built for Bali DigiFest 2026.",
     problem: "Tourism actors in Bali face scattered, hard-to-read regulations, while generic AI answers risk inventing legal claims.",
     solution: "Built a Svelte + FastAPI platform on Gemini with a verified JDIH Bali corpus and tiered epistemic routing: the model may speak, but claims and citations stay locked to verified evidence.",
-    result: "Entered for Bali DigiFest 2026 with a working grounded-RAG prototype — legal answers cite real regulations or abstain.",
+    result: "Entered for Bali DigiFest 2026 with a working grounded-RAG prototype where legal answers cite real regulations or abstain.",
     stack: ["SVELTE", "FASTAPI", "GEMINI", "RAG"],
     position: { left: "82%", top: "66%" },
     repoUrl: "https://github.com/WildaGhoniyuJiddan/pramana1",
@@ -166,10 +189,10 @@ const campusProjects: Project[] = [
     status: "PROTOTYPE",
     year: "2026",
     role: "UI/UX DESIGNER",
-    summary: "UI/UX concept for an app that entrusts pickup of new-student attributes — queue, verification codes, and hand-over flow designed end to end.",
+    summary: "UI/UX concept for an app that entrusts pickup of new-student attributes, covering queue, verification codes, and hand-over flow end to end.",
     problem: "New students queue chaotically to collect their attributes in person, with no way to safely delegate pickup to someone else.",
     solution: "Designed the full flow as a course final project (Desain Pengalaman Pengguna): entrusted pickup requests, meeting points, verification codes, and hand-over confirmation in a high-fidelity prototype.",
-    result: "Complete UI/UX case study — research, flows, and interactive high-fidelity prototype delivered as the course final project.",
+    result: "Complete UI/UX case study including research, flows, and an interactive high-fidelity prototype delivered as the course final project.",
     stack: ["FIGMA", "UX RESEARCH", "PROTOTYPING"],
     position: { left: "64%", top: "20%" },
   },
@@ -178,10 +201,10 @@ const campusProjects: Project[] = [
 const allProjects: Project[] = [...projects, ...campusProjects];
 
 const experience = [
-  { year: "JUL–AGU 2026", code: "LOG.001", title: "SOFTWARE ENGINEER (MAGANG)", role: "CV PRESTASI ANAK BANGSA (TEMBUSIN) — BANJARNEGARA", copy: "Built and maintained web systems across 4 business units through one CMS: the competition landing page (PageSpeed 95+, 1,000+ prospective participants), an analytics & UTM tracking dashboard, and the official unit websites yapresindo.com and braindicator.com.", tag: "MAGANG" },
-  { year: "2025", code: "LOG.002", title: "STAFF PDD — PKK-SI 2025", role: "UPN \"VETERAN\" YOGYAKARTA", copy: "Publication, decoration, and documentation staff for the Sistem Informasi student orientation (PKK-SI 2025).", tag: "ORGANISASI" },
+  { year: "JUL - AGU 2026", code: "LOG.001", title: "SOFTWARE ENGINEER (MAGANG)", role: "CV PRESTASI ANAK BANGSA (TEMBUSIN), BANJARNEGARA", copy: "Built and maintained web systems across 4 business units through one CMS: the competition landing page (PageSpeed 95+, 1,000+ prospective participants), an analytics & UTM tracking dashboard, and the official unit websites yapresindo.com and braindicator.com.", tag: "MAGANG" },
+  { year: "2025", code: "LOG.002", title: "STAFF PDD: PKK-SI 2025", role: "UPN \"VETERAN\" YOGYAKARTA", copy: "Publication, decoration, and documentation staff for the Sistem Informasi student orientation (PKK-SI 2025).", tag: "ORGANISASI" },
   { year: "2026", code: "LOG.003", title: "PESERTA NASIONAL DATATHON", role: "RISTEK FASILKOM UI X OPENAI", copy: "Competed at national level in the Datathon organised by RISTEK Fasilkom UI with OpenAI (2026).", tag: "KOMPETISI" },
-  { year: "2024", code: "LOG.004", title: "FIRST SIGNAL DETECTED", role: "DEVELOPER", copy: "Started the journey — learning to build for the web and turning curiosity into shipped products.", tag: "ARCHIVE" },
+  { year: "2024", code: "LOG.004", title: "FIRST SIGNAL DETECTED", role: "DEVELOPER", copy: "Started the journey by learning to build for the web and turning curiosity into shipped products.", tag: "ARCHIVE" },
 ];
 
 const skillGroups = [
@@ -193,11 +216,11 @@ const skillGroups = [
 ];
 
 const archiveItems = [
-  { index: "01", type: "PROTOTYPE", title: "JALURAI", copy: "Pre-dispatch decision support for Indonesian logistics distributors and operators — delay risk, estimated lateness, the factors behind the call, and recommended actions before an order ships.", meta: "DECISION SUPPORT / LOGISTICS", color: "cyan", url: "https://github.com/WildaGhoniyuJiddan/JalurAI" },
-  { index: "02", type: "WEB APP", title: "WARUNGKU INSIGHT", copy: "Small-shop (warung) web app — cashier with receipts, automatic stock tracking, and an analytics dashboard with automatic insights. Built as the IBM Data Fundamentals capstone.", meta: "CAPSTONE / JAVASCRIPT", color: "cyan", url: "https://github.com/WildaGhoniyuJiddan/Capstone-Project" },
-  { index: "03", type: "EXPERIMENT", title: "TAP2KNOW", copy: "A web tool that makes building a portfolio website easy — pick, fill, and publish without starting from a blank page.", meta: "NEXT.JS / WEB TOOL", color: "cyan", url: "https://github.com/WildaGhoniyuJiddan/Tap2Know" },
-  { index: "04", type: "CREDENTIAL", title: "DATATHON RISTEK FASILKOM UI x OPENAI", copy: "National-level datathon participant — data, models, and a ticking clock, against teams from across Indonesia.", meta: "NATIONAL PARTICIPANT / 2026", color: "cyan" },
-  { index: "05", type: "CREDENTIAL", title: "GEMINI CERTIFIED EDUCATOR", copy: "Google for Education certification for applied AI in learning — Gemini, verified and on record.", meta: "GOOGLE FOR EDUCATION / THRU 2029", color: "cyan" },
+  { index: "01", type: "PROTOTYPE", title: "JALURAI", copy: "Pre-dispatch decision support for Indonesian logistics distributors and operators: delay risk, estimated lateness, key contributing factors, and recommended actions before an order ships.", meta: "DECISION SUPPORT / LOGISTICS", color: "cyan", url: "https://github.com/WildaGhoniyuJiddan/JalurAI" },
+  { index: "02", type: "WEB APP", title: "WARUNGKU INSIGHT", copy: "Small-shop (warung) web app featuring a cashier with receipts, automatic stock tracking, and an analytics dashboard with automatic insights. Built as the IBM Data Fundamentals capstone.", meta: "CAPSTONE / JAVASCRIPT", color: "cyan", url: "https://github.com/WildaGhoniyuJiddan/Capstone-Project" },
+  { index: "03", type: "EXPERIMENT", title: "TAP2KNOW", copy: "A web tool that makes building a portfolio website easy: pick, fill, and publish without starting from a blank page.", meta: "NEXT.JS / WEB TOOL", color: "cyan", url: "https://github.com/WildaGhoniyuJiddan/Tap2Know" },
+  { index: "04", type: "CREDENTIAL", title: "DATATHON RISTEK FASILKOM UI x OPENAI", copy: "National-level datathon participant working with data, models, and a ticking clock against teams from across Indonesia.", meta: "NATIONAL PARTICIPANT / 2026", color: "cyan" },
+  { index: "05", type: "CREDENTIAL", title: "GEMINI CERTIFIED EDUCATOR", copy: "Google for Education certification for applied AI in learning with Gemini, verified and on record.", meta: "GOOGLE FOR EDUCATION / THRU 2029", color: "cyan" },
 ];
 
 const navItems = [
@@ -479,7 +502,7 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
-  // Fase 2: moving rail indicator — measures the active rail button and lets
+  // Fase 2: moving rail indicator measures the active rail button and lets
   // the cyan marker glide to it (CSS transition on transform/height).
   useEffect(() => {
     const measure = () => {
@@ -645,9 +668,10 @@ export default function Home() {
     if (!raw) return;
     const [command, ...args] = raw.toLowerCase().split(/\s+/);
     const responses: Record<string, string> = {
-      help: "COMMANDS: scan, list, open <id>, filter <category>, about, contact, sound on|off, clear, exit",
+      help: "COMMANDS: scan, list, open <id>, filter <category>, github, about, contact, sound on|off, clear, exit",
       scan: `${allProjects.length} PROJECT SIGNALS DETECTED. ${projects.filter((project) => project.status === "SHIPPED").length} FEATURED SHIPPED. ${campusProjects.length} PROYEK KULIAH.`,
       list: allProjects.map((project) => `${project.signal}:${project.title}`).join(" // "),
+      github: "OPENING GITHUB CONTRIBUTION MATRIX...",
       about: "OPERATOR PROFILE AVAILABLE AT PANEL: IDENTITY SIGNAL.",
       contact: "OPENING SECURE CONTACT CHANNEL...",
     };
@@ -663,7 +687,9 @@ export default function Home() {
       setTerminalInput("");
       return;
     }
-    if (command === "contact" || command === "about") navigateTo(command === "contact" ? "contact" : "identity");
+    if (command === "contact" || command === "about" || command === "github") {
+      navigateTo(command === "contact" ? "contact" : command === "github" ? "github-contributions" : "identity");
+    }
     if (command === "sound") {
       const wanted = args[0] === "on";
       setSoundEnabled(wanted);
@@ -697,7 +723,7 @@ export default function Home() {
     event.preventDefault();
     playCue("click");
     runLoading("TRANSMITTING SECURE SIGNAL", () => {
-      setContactStatus("DEMO MODE — CONNECT A REAL EMAIL OR FORM ENDPOINT BEFORE LAUNCH.");
+      setContactStatus("DEMO MODE: CONNECT A REAL EMAIL OR FORM ENDPOINT BEFORE LAUNCH.");
       playCue("success");
     }, 900);
   };
@@ -774,7 +800,7 @@ export default function Home() {
                   <div className="hero-drift">
                     <span className="eyebrow">OPERATOR ID // PORTFOLIO SIGNAL NETWORK</span>
                     <h1 id="home-title">WILDA GHONIYU JIDDAN<br /><em>IT SPECIALIST</em></h1>
-                    <p>Building expressive interfaces and dependable digital systems — from Android apps to production websites for real business units.</p>
+                    <p>Building expressive interfaces and dependable digital systems, from Android apps to production websites for real business units.</p>
                     <div className="hero-scan" aria-hidden="true">
                       <span className="hero-scan__line hero-scan__line--scanning">SCANNING SIGNAL FIELD…</span>
                       <span className="hero-scan__line hero-scan__line--locked">SIGNAL LOCKED // OPERATOR IDENTIFIED</span>
@@ -829,7 +855,7 @@ export default function Home() {
               <div className="section-heading">
                 <span className="section-code">ID.01 / IDENTITY SIGNAL</span>
                 <h2 id="identity-title">THE OPERATOR<br /><em>BEHIND THE SYSTEM.</em></h2>
-                <p>Web systems, interaction, and AI — built with clean architecture, measurable results, and a bit of motion.</p>
+                <p>Web systems, interaction, and AI built with clean architecture, measurable results, and a bit of motion.</p>
               </div>
               <div className="identity-grid">
                 <article className="operator-card">
@@ -854,10 +880,10 @@ export default function Home() {
                 </article>
                 <div className="identity-copy">
                   <div className="data-stripe"><span>LOCATION</span><b>YOGYAKARTA, INDONESIA</b></div>
-                  <div className="data-stripe"><span>EDUCATION</span><b>S1 SISTEM INFORMASI — UPN &quot;VETERAN&quot; YOGYAKARTA • IPK 3,81</b></div>
+                  <div className="data-stripe"><span>EDUCATION</span><b>S1 SISTEM INFORMASI, UPN &quot;VETERAN&quot; YOGYAKARTA • IPK 3,81</b></div>
                   <div className="data-stripe"><span>BASE</span><b className="online-copy">YOGYAKARTA, INDONESIA</b></div>
                   <div className="data-stripe"><span>FOCUS</span><b>WEB SYSTEMS / MOBILE / INTERACTION</b></div>
-                  <p>IT Specialist &amp; Developer yang membangun sistem nyata — aplikasi Android, CMS untuk 4 unit bisnis, dan website produksi. Fokus pada arsitektur bersih, performa, dan hasil terukur.</p>
+                  <p>IT Specialist &amp; Developer yang membangun sistem nyata seperti aplikasi Android, CMS untuk 4 unit bisnis, dan website produksi. Fokus pada arsitektur bersih, performa, dan hasil terukur.</p>
                   <div className="principles">
                     <div><b>01</b><span>CLARITY FIRST</span></div>
                     <div><b>02</b><span>BUILD WITH EVIDENCE</span></div>
@@ -873,12 +899,22 @@ export default function Home() {
                 <p>{projects[0].summary}</p>
               </div>
               <article className="featured-build">
-                <div className="featured-media">
-                  <figure className="featured-shot">
-                    <img src="/sites/worthbang-repo.png" alt="WorthGaBang-AndroidVer — GitHub repository of the WorthBang Android app" />
-                    <span className="featured-shot__chip">WorthGaBang-AndroidVer</span>
-                  </figure>
-                  <div className="media-caption"><span>SOURCE CAPTURE // GITHUB REPOSITORY</span><b>WildaGhoniyuJiddan/WorthGaBang-AndroidVer</b></div>
+                <div className={`featured-media ${projects[0].deviceFrame === "mobile" ? "featured-media--mobile" : ""}`}>
+                  {projects[0].deviceFrame === "mobile" && projects[0].image ? (
+                    <PixelPhoneMockup
+                      src={projects[0].image}
+                      alt="WorthBang Android mobile app interface"
+                      variant="showcase"
+                      onInteract={() => playCue("click")}
+                    />
+                  ) : (
+                    <figure className="featured-shot">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src="/sites/worthbang-repo.png" alt="WorthBang Android GitHub repository" />
+                      <span className="featured-shot__chip">projekakhirmobile</span>
+                    </figure>
+                  )}
+                  <div className="media-caption"><span>LIVE MOBILE BUILD // FLUTTER ANDROID</span><b>WildaGhoniyuJiddan/projekakhirmobile</b></div>
                 </div>
                 <div className="featured-data">
                   <div className="featured-meta"><span>{projects[0].year}</span><span>{projects[0].role}</span><span>{projects[0].status}</span></div>
@@ -887,9 +923,9 @@ export default function Home() {
                   <ul>{projects[0].stack.map((item) => <li key={item}><Check /> {item}</li>)}</ul>
                   <div className="featured-actions">
                     <button className="pixel-button pixel-button--red" onClick={() => openProject(projects[0], projects)}>READ CASE STUDY</button>
-                    {projects[0].demoUrl ? (
-                      <a href={projects[0].demoUrl} target="_blank" rel="noopener noreferrer" className="pixel-button" style={{ display: "inline-flex", alignItems: "center", gap: "6px", textDecoration: "none" }} onClick={() => playCue("click")}>
-                        LIVE DEMO <ExternalLink size={14} />
+                    {projects[0].repoUrl ? (
+                      <a href={projects[0].repoUrl} target="_blank" rel="noopener noreferrer" className="pixel-button" style={{ display: "inline-flex", alignItems: "center", gap: "6px", textDecoration: "none" }} onClick={() => playCue("click")}>
+                        SOURCE <GitBranch size={14} />
                       </a>
                     ) : (
                       <button className="pixel-button" onClick={() => openProject(projects[0], projects)}>INSPECT SIGNAL <Crosshair size={14} /></button>
@@ -936,8 +972,8 @@ export default function Home() {
               <div className="campus-block">
                 <div className="campus-head">
                   <span className="section-code">KUL.03 / PROYEK KULIAH</span>
-                  <h3>PROYEK KULIAH <em>— COURSEWORK SIGNALS</em></h3>
-                  <p>Academic projects from university courses — deliberately kept separate from the professional work above.</p>
+                  <h3>PROYEK KULIAH <em>/ COURSEWORK SIGNALS</em></h3>
+                  <p>Academic projects from university courses, deliberately kept separate from the professional work above.</p>
                 </div>
                 <div className="project-grid">
                   {campusProjects.map((project, index) => (
@@ -962,11 +998,13 @@ export default function Home() {
               </div>
             </section>
 
+            <GithubContributions username="WildaGhoniyuJiddan" onSoundCue={playCue} />
+
             <section id="skills" className="page-section skills-section" aria-labelledby="skills-title">
               <div className="section-heading">
                 <span className="section-code">TEL.03 / SKILLS TELEMETRY</span>
                 <h2 id="skills-title">CAPABILITY<br /><em>SCAN RESULTS.</em></h2>
-                <p>Every capability is backed by a real project signal — from a Flutter Android app to production CMS work across 4 business units.</p>
+                <p>Every capability is backed by a real project signal, from a Flutter Android app to production CMS work across 4 business units.</p>
               </div>
               <div className="skills-layout">
                 <div className="telemetry-radar" aria-hidden="true">
@@ -1017,7 +1055,7 @@ export default function Home() {
             <section id="lab" className="page-section lab-section" aria-labelledby="lab-title">
               <div className="section-heading section-heading--row">
                 <div><span className="section-code">LAB.05 / ARCHIVE</span><h2 id="lab-title">SIDE QUESTS &<br /><em>EXPERIMENTS.</em></h2></div>
-                <p>Small transmissions where curiosity becomes a working prototype — experiments in motion, audio, and interfaces.</p>
+                <p>Small transmissions where curiosity becomes a working prototype through experiments in motion, audio, and interfaces.</p>
               </div>
               <div className="archive-grid">
                 {archiveItems.map((item) => (
@@ -1150,9 +1188,40 @@ export default function Home() {
           <button className="drawer-dismiss-layer" onClick={closeProject} aria-label="Close project detail" />
           <aside className="project-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
             <div className="drawer-top"><button onClick={closeProject}><ArrowLeft /> BACK TO NETWORK</button><span>{selectedProject.signal}</span><button onClick={closeProject} aria-label="Close project detail"><X /></button></div>
-            <div className="drawer-hero">
-              <div className="drawer-radar"><Radar /><i /></div>
-              <span>{selectedProject.category}</span><h2 id="drawer-title">{selectedProject.title}</h2><div><b>{selectedProject.status}</b><b>{selectedProject.year}</b></div>
+            <div className={`drawer-hero ${selectedProject.deviceFrame === "mobile" ? "drawer-hero--mobile" : ""}`}>
+              {selectedProject.deviceFrame === "mobile" && selectedProject.image ? (
+                <>
+                  <div className="drawer-hero__copy">
+                    <span>{selectedProject.category}</span>
+                    <h2 id="drawer-title">{selectedProject.title}</h2>
+                    <div className="drawer-hero__badges"><b>{selectedProject.status}</b><b>{selectedProject.year}</b></div>
+                  </div>
+                  <div className="drawer-hero__phone">
+                    <PixelPhoneMockup
+                      src={selectedProject.image}
+                      alt={`${selectedProject.title} preview`}
+                      variant="compact"
+                      onInteract={() => playCue("click")}
+                    />
+                  </div>
+                </>
+              ) : (
+                <>
+                  {selectedProject.image && (
+                    <>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={selectedProject.image}
+                        alt={`${selectedProject.title} preview`}
+                        className="drawer-preview-img"
+                        loading="lazy"
+                      />
+                    </>
+                  )}
+                  <div className="drawer-radar"><Radar /><i /></div>
+                  <span>{selectedProject.category}</span><h2 id="drawer-title">{selectedProject.title}</h2><div><b>{selectedProject.status}</b><b>{selectedProject.year}</b></div>
+                </>
+              )}
             </div>
             <div className="drawer-content">
               <div className="drawer-meta"><div><span>ROLE</span><b>{selectedProject.role}</b></div><div><span>SIGNAL TYPE</span><b>{selectedProject.category}</b></div></div>
