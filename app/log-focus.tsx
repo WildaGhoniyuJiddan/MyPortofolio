@@ -10,7 +10,7 @@ import { useEffect } from "react";
 // from the scroller's scroll position. IntersectionObserver with the
 // scroller as root is simpler than a ScrollTrigger for discrete row state;
 // rows are re-bound via MutationObserver because the log search re-renders
-// them. Color/opacity only — no layout is ever moved.
+// them. Color/opacity only; layout is never moved.
 export default function LogFocus() {
   useEffect(() => {
     const scroller = document.querySelector<HTMLElement>(".page-scroll");

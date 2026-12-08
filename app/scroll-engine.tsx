@@ -10,7 +10,7 @@ import Lenis from "lenis";
 // The scroll container is .page-scroll (see page.tsx / globals.css), NOT the
 // window, so wrapper + scroller defaults point at it. Touch stays native
 // (syncTouch off) pending the Fase 4 iOS gate. Fully disabled when the user
-// prefers reduced motion. No pins/parallax yet — those land in Fase 2/3.
+// prefers reduced motion. No pins/parallax yet; those land in Fase 2/3.
 export default function ScrollEngine() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

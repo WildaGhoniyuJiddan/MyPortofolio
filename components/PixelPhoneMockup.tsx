@@ -147,7 +147,7 @@ export function PixelPhoneMockup({
 
           <div className="px-phone__screen">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt={alt} className="px-phone__img" loading="lazy" />
+            <img src={src} alt={alt} className="px-phone__img" width={450} height={975} loading="lazy" />
             <div className="px-phone__scan" aria-hidden="true" />
             <div className="px-phone__glare" aria-hidden="true" />
           </div>

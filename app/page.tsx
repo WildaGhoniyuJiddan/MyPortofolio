@@ -24,6 +24,7 @@ import {
   Mail,
   Menu,
   Palette,
+  Pause,
   Play,
   Radio,
   Radar,
@@ -387,6 +388,7 @@ export default function Home() {
   ]);
   const [contactStatus, setContactStatus] = useState("");
   const [copied, setCopied] = useState(false);
+  const [tickerPaused, setTickerPaused] = useState(false);
   const [fannedArchive, setFannedArchive] = useState<string | null>(null);
   const [slinger, setSlinger] = useState<"full" | "label" | null>(null);
   const [clock, setClock] = useState("00:00:00");
@@ -721,11 +723,21 @@ export default function Home() {
 
   const submitContact = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const senderName = String(formData.get("name") ?? "").trim();
+    const senderEmail = String(formData.get("email") ?? "").trim();
+    const context = String(formData.get("context") ?? "GENERAL INQUIRY").trim() || "GENERAL INQUIRY";
+    const message = String(formData.get("message") ?? "").trim();
+    const subject = encodeURIComponent(`[Portfolio] ${context} from ${senderName}`);
+    const body = encodeURIComponent(`From: ${senderName} (${senderEmail})\nContext: ${context}\n\n${message}`);
+    const mailtoUrl = `mailto:ezajidan@gmail.com?subject=${subject}&body=${body}`;
+
     playCue("click");
-    runLoading("TRANSMITTING SECURE SIGNAL", () => {
-      setContactStatus("DEMO MODE: CONNECT A REAL EMAIL OR FORM ENDPOINT BEFORE LAUNCH.");
-      playCue("success");
-    }, 900);
+    window.location.assign(mailtoUrl);
+    setContactStatus("MAIL CLIENT OPENED FOR ezajidan@gmail.com. YOU CAN ALSO COPY THE ADDRESS ON THE LEFT.");
+    playCue("success");
+    form.reset();
   };
 
   const copyEmail = async () => {
@@ -737,6 +749,7 @@ export default function Home() {
 
   return (
     <main className="app-shell" aria-busy={booting || Boolean(loadingLabel)}>
+      <a href="#command-center" className="skip-to-main">SKIP TO MAIN CONTENT</a>
       <ScrollEngine />
       <HeroScroll />
       <RouteScroll />
@@ -949,9 +962,14 @@ export default function Home() {
                 {filteredProjects.map((project, index) => (
                   <article key={project.id} className="project-card">
                     <button className="project-card__hit" onClick={() => openProject(project, projects)} aria-label={`Open case study ${project.title}`} />
-                    <div className="project-card__visual">
-                      {project.image && <img className="project-card__img" src={project.image} alt={project.title} loading="lazy" />}
-                      <div className="mini-radar"><Radar /><i /></div>
+                      <div className="project-card__visual">
+                        {project.image && (
+                          <>
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img className="project-card__img" src={project.image} alt={project.title} width={640} height={360} loading="lazy" />
+                          </>
+                        )}
+                        <div className="mini-radar"><Radar aria-hidden="true" /><i /></div>
                       <span className="project-number">0{index + 1}</span>
                       <div className="project-node" />
                     </div>
@@ -980,8 +998,13 @@ export default function Home() {
                     <article key={project.id} className="project-card">
                       <button className="project-card__hit" onClick={() => openProject(project, campusProjects)} aria-label={`Open case study ${project.title}`} />
                       <div className="project-card__visual">
-                        {project.image && <img className="project-card__img" src={project.image} alt={project.title} loading="lazy" />}
-                        <div className="mini-radar"><Radar /><i /></div>
+                        {project.image && (
+                          <>
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img className="project-card__img" src={project.image} alt={project.title} width={640} height={360} loading="lazy" />
+                          </>
+                        )}
+                        <div className="mini-radar"><Radar aria-hidden="true" /><i /></div>
                         <span className="project-number">0{index + 1}</span>
                         <div className="project-node" />
                       </div>
@@ -1070,7 +1093,7 @@ export default function Home() {
                       aria-label={`Buka kipas arsip ${item.title}`}
                       onClick={() => setFannedArchive((current) => (current === item.index ? null : item.index))}
                     ><span>{item.index}</span><div className="archive-orbit"><i /><i /><i /></div><Play /></button>
-                    <div className="archive-copy"><small>{item.type}</small><h3>{item.title}</h3><p>{item.copy}</p><span>{item.meta}</span>{"url" in item && item.url ? <a className="archive-open" href={item.url} target="_blank" rel="noopener noreferrer" onClick={() => playCue("click")}>OPEN ARCHIVE <ExternalLink /></a> : <button onClick={() => playCue("click")}>OPEN ARCHIVE <ExternalLink /></button>}</div>
+                    <div className="archive-copy"><small>{item.type}</small><h3>{item.title}</h3><p>{item.copy}</p><span>{item.meta}</span>{"url" in item && item.url ? <a className="archive-open" href={item.url} target="_blank" rel="noopener noreferrer" onClick={() => playCue("click")}>OPEN ARCHIVE <ExternalLink aria-hidden="true" /></a> : <span className="archive-verified">VERIFIED RECORD</span>}</div>
                   </article>
                 ))}
               </div>
@@ -1084,8 +1107,8 @@ export default function Home() {
                 <div className="contact-status"><i /><span>SIGNAL CHANNEL</span><b>DIRECT MESSAGE & EMAIL</b></div>
                 <button className="email-copy" onClick={copyEmail}><Mail /><span>ezajidan@gmail.com</span>{copied ? <Check /> : <Copy />}</button>
                 <div className="social-row">
-                  <button aria-label="GitHub" onClick={() => window.open("https://github.com/WildaGhoniyuJiddan", "_blank")}><GitBranch /> GITHUB <ExternalLink /></button>
-                  <button aria-label="LinkedIn" onClick={() => window.open("https://www.linkedin.com/in/wilda-ghoniyu-jiddan/", "_blank")}><Globe2 /> LINKEDIN <ExternalLink /></button>
+                  <a href="https://github.com/WildaGhoniyuJiddan" target="_blank" rel="noopener noreferrer" onClick={() => playCue("click")}><GitBranch aria-hidden="true" /> GITHUB <ExternalLink aria-hidden="true" /></a>
+                  <a href="https://www.linkedin.com/in/wilda-ghoniyu-jiddan/" target="_blank" rel="noopener noreferrer" onClick={() => playCue("click")}><Globe2 aria-hidden="true" /> LINKEDIN <ExternalLink aria-hidden="true" /></a>
                 </div>
                 <div className="download-card">
                   <FileDown />
@@ -1107,14 +1130,14 @@ export default function Home() {
                 </div>
               </div>
               <form className="contact-form" onSubmit={submitContact}>
-                <div className="form-head"><Radio /><div><span>SECURE TRANSMISSION</span><b>NEW INQUIRY</b></div><i>ENCRYPTED*</i></div>
-                <label>YOUR NAME<input required name="name" placeholder="ENTER IDENTIFIER" /></label>
+                <div className="form-head"><Radio aria-hidden="true" /><div><span>DIRECT EMAIL CHANNEL</span><b>NEW INQUIRY</b></div><i>DIRECT MAILTO</i></div>
+                <label>YOUR NAME<input required name="name" placeholder="Your name or organization" /></label>
                 <label>EMAIL CHANNEL<input required type="email" name="email" placeholder="name@example.com" /></label>
                 <label>CONTEXT<select name="context" defaultValue=""><option value="" disabled>SELECT SIGNAL TYPE</option><option>PROJECT COLLABORATION</option><option>FULL-TIME ROLE</option><option>FREELANCE INQUIRY</option><option>OTHER</option></select></label>
-                <label>MESSAGE<textarea required name="message" rows={5} placeholder="LOREM IPSUM DOLOR SIT AMET..." /></label>
-                <button className="pixel-button pixel-button--red" type="submit">TRANSMIT MESSAGE <Send /></button>
-                {contactStatus && <p className="form-status" role="status"><Info /> {contactStatus}</p>}
-                <small>*Visual label only. Connect a secure endpoint before production.</small>
+                <label>MESSAGE<textarea required name="message" rows={5} placeholder="Share your project scope, role details, or timeline..." /></label>
+                <button className="pixel-button pixel-button--red" type="submit">TRANSMIT MESSAGE <Send aria-hidden="true" /></button>
+                {contactStatus && <p className="form-status" role="status"><Info aria-hidden="true" /> {contactStatus}</p>}
+                <small>Opens your default email client pre-filled to ezajidan@gmail.com.</small>
               </form>
             </section>
 
@@ -1134,7 +1157,7 @@ export default function Home() {
             <span>LIVE SIGNAL</span>
           </div>
           <div className="ticker__track">
-            <div className="ticker__content">
+            <div className={`ticker__content ${tickerPaused ? "is-paused" : ""}`}>
               <span><b>01</b> PROJECT NETWORK ONLINE</span>
               <span className="ticker__sep">{"///"}</span>
               <span><b>02</b> OPEN FOR COLLABORATION</span>
@@ -1153,6 +1176,16 @@ export default function Home() {
               <span className="ticker__sep">{"///"}</span>
             </div>
           </div>
+          <button
+            type="button"
+            className="ticker__toggle"
+            aria-pressed={tickerPaused}
+            aria-label={tickerPaused ? "Resume status ticker" : "Pause status ticker"}
+            title={tickerPaused ? "Resume ticker" : "Pause ticker"}
+            onClick={() => { setTickerPaused((paused) => !paused); playCue("click"); }}
+          >
+            {tickerPaused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
+          </button>
           <time className="ticker__clock">{clock}</time>
         </footer>
 
@@ -1214,6 +1247,8 @@ export default function Home() {
                         src={selectedProject.image}
                         alt={`${selectedProject.title} preview`}
                         className="drawer-preview-img"
+                        width={640}
+                        height={360}
                         loading="lazy"
                       />
                     </>

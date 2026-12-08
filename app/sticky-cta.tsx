@@ -9,7 +9,7 @@ import { Download, Mail } from "lucide-react";
 // contact block. It also hides over the featured build, whose own action
 // buttons sit where the CTA floats. Positioned absolute inside .control-room (see globals.css)
 // above the ticker; on mobile it sits above the bottom nav. The entry is a
-// CSS opacity/transform transition — under prefers-reduced-motion the global
+// CSS opacity/transform transition; under prefers-reduced-motion the global
 // rule collapses transition durations, so it simply appears statically.
 export default function StickyCta() {
   const [visible, setVisible] = useState(false);

@@ -6,12 +6,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 // Fase 2 (PLAN-REDESIGN-2026-11-13.md Bagian 3 #1): hero parallax
 // "Descent into the Network". All triggers inherit the .page-scroll scroller
-// from ScrollTrigger.defaults (app/scroll-engine.tsx) — never the window.
+// from ScrollTrigger.defaults (app/scroll-engine.tsx), never the window.
 // Desktop (>=901px): the hero section is 200% tall and .hero-stage is pinned
 // with pinType "transform" (the only pin mode that stays aligned inside a
 // non-window scroller offset by the topbar/rail) while the layers drift at
 // different speeds and the scan status flips SCANNING -> SIGNAL LOCKED.
-// Mobile (<=900px): no pin — the stacked flow layout stays intact and only a
+// Mobile (<=900px): no pin, so the stacked flow layout stays intact and only a
 // light scrub on the skyline + status runs. Reduced motion: nothing is
 // created and the CSS collapses the hero back to a static 100% section.
 // Parallax targets .hero-drift wrappers because .map-copy/.signal-card carry

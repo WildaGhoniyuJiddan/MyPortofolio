@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 // Fase 3 (PLAN-REDESIGN-2026-11-13.md Bagian 3 #2, Keputusan 4): "Signal
-// Route" — on desktop (>=901px) the featured project stage in
+// Route": on desktop (>=901px) the featured project stage in
 // #project-network is pinned inside the .page-scroll scroller (pinType
 // "transform", same pattern as app/hero-scroll.tsx) and vertical scroll is
 // translated into a horizontal run across the 4 featured cards. The pin
